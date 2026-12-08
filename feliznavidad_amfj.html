@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Navidad!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1b3b5a, #0b1622);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .tarjeta {
+      max-width: 420px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .arbol {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      animation: flotar 2.5s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd166;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: #f1f5f9;
+      margin-bottom: 1.5rem;
+    }
+
+    .firma {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="tarjeta">
+    <div class="arbol" aria-hidden="true">🎄</div>
+    <h1>¡Feliz Navidad!</h1>
+    <p>Que estas fiestas traigan paz, alegría y buenos momentos junto a quienes más quieres.</p>
+    <div class="firma">Con cariño</div>
+  </main>
+</body>
+</html>
