@@ -20,9 +20,22 @@
       color: #fff;
       padding: 1.5rem;
       text-align: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #fuegos {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .tarjeta {
+      position: relative;
+      z-index: 2;
       max-width: 420px;
       width: 100%;
       background: rgba(255, 255, 255, 0.08);
@@ -31,6 +44,7 @@
       padding: 2.5rem 2rem;
       backdrop-filter: blur(8px);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      user-select: none;
     }
 
     .arbol {
@@ -57,6 +71,13 @@
       color: #94a3b8;
     }
 
+    .pista {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #ffd166;
+      opacity: 0.85;
+    }
+
     @keyframes flotar {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
@@ -64,11 +85,81 @@
   </style>
 </head>
 <body>
+  <canvas id="fuegos"></canvas>
+
   <main class="tarjeta">
     <div class="arbol" aria-hidden="true">🎄</div>
     <h1>¡Feliz Navidad!</h1>
     <p>Que estas fiestas traigan paz, alegría y buenos momentos junto a quienes más quieres.</p>
     <div class="firma">Con cariño</div>
+    <div class="pista">Haz clic en cualquier lugar ✨</div>
   </main>
+
+  <script>
+    const canvas = document.getElementById('fuegos');
+    const ctx = canvas.getContext('2d');
+    let particulas = [];
+
+    function ajustarCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', ajustarCanvas);
+    ajustarCanvas();
+
+    const colores = ['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#ffffff', '#ff9f1c'];
+
+    function crearExplosion(x, y) {
+      const cantidad = 45;
+      for (let i = 0; i < cantidad; i++) {
+        const angulo = (Math.PI * 2 * i) / cantidad;
+        const velocidad = Math.random() * 4 + 1.5;
+        particulas.push({
+          x,
+          y,
+          vx: Math.cos(angulo) * velocidad,
+          vy: Math.sin(angulo) * velocidad,
+          alfa: 1,
+          color: colores[Math.floor(Math.random() * colores.length)],
+          radio: Math.random() * 2.5 + 1.5
+        });
+      }
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particulas.length - 1; i >= 0; i--) {
+        const p = particulas[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05; // gravedad suave
+        p.vx *= 0.98; // fricción del aire
+        p.alfa -= 0.015;
+
+        if (p.alfa <= 0) {
+          particulas.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alfa;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animar);
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      crearExplosion(e.clientX, e.clientY);
+    });
+
+    animar();
+  </script>
 </body>
 </html>
